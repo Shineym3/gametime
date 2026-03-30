@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gametime — SZA Concert</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN 1 — Event Detail
+  ══════════════════════════════════════════ -->
+  <div id="screen-1" class="screen active">
+
+    <!-- Hero -->
+    <div class="hero">
+      <!-- Silhouette SVG (person with raised arm) -->
+      <svg class="hero-silhouette" viewBox="0 0 120 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="60" cy="28" rx="14" ry="14" fill="rgba(255,255,255,0.15)"/>
+        <!-- body -->
+        <path d="M45 42 Q38 70 35 100 Q33 115 36 130 L50 130 L54 100 L60 90 L66 100 L70 130 L84 130 Q87 115 85 100 Q82 70 75 42 Z" fill="rgba(255,255,255,0.12)"/>
+        <!-- raised arm -->
+        <path d="M75 48 Q90 38 100 20 Q105 12 100 8 Q96 5 92 12 Q85 26 76 40 Z" fill="rgba(255,255,255,0.12)"/>
+        <!-- other arm -->
+        <path d="M45 48 Q35 60 28 72" stroke="rgba(255,255,255,0.10)" stroke-width="10" stroke-linecap="round"/>
+      </svg>
+
+      <div class="hero-overlay">
+        <div class="hero-subtitle">SZA — SOS Tour</div>
+        <div class="hero-title">SZA</div>
+      </div>
+    </div>
+
+    <!-- Event Meta -->
+    <div class="event-meta">
+      <div class="meta-row">
+        <span class="meta-icon">📅</span>
+        <span>Sat, Oct 12 · 8:00 PM</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-icon">📍</span>
+        <span>State Farm Arena · Atlanta, GA</span>
+      </div>
+    </div>
+
+    <!-- AI Recommendation Card -->
+    <div class="ai-card">
+      <div class="ai-card-title">
+        <span>✨</span>
+        <span>Why this show might be for you</span>
+      </div>
+      <div class="ai-card-item">
+        <span class="ai-card-item-icon">🎵</span>
+        <span>Great fit if you like R&amp;B, alt-pop, or artists like Summer Walker and H.E.R.</span>
+      </div>
+      <div class="ai-card-item">
+        <span class="ai-card-item-icon">⚡</span>
+        <span>High-energy show with strong visuals and crowd engagement</span>
+      </div>
+      <div class="ai-card-item">
+        <span class="ai-card-item-icon">💎</span>
+        <span>Popular for date nights and small groups</span>
+      </div>
+    </div>
+
+    <!-- In High Demand Banner -->
+    <div class="urgency-banner">
+      <div class="urgency-banner-icon">🔥</div>
+      <div class="urgency-banner-content">
+        <div class="urgency-banner-title">In high demand</div>
+        <div class="urgency-banner-sub">Tickets selling fast — 76 sold in the last 24 hours</div>
+      </div>
+    </div>
+
+    <!-- CTAs -->
+    <div class="cta-area">
+      <button class="btn-primary" onclick="showScreen(2)">→ Find seats</button>
+      <button class="btn-secondary" onclick="showScreen(2)">✨ Get AI seat picks</button>
+    </div>
+
+  </div><!-- /screen-1 -->
+
+
+  <!-- ══════════════════════════════════════════
+       SCREEN 2 — AI Seat Picks
+  ══════════════════════════════════════════ -->
+  <div id="screen-2" class="screen">
+
+    <div class="page-header-simple">
+      <h2><span>✨</span> Smart picks for this show</h2>
+      <p>Based on your preferences and what most buyers choose</p>
+    </div>
+
+    <div class="seat-cards">
+
+      <!-- Card 1 — Best Value (CLICKABLE → Screen 3) -->
+      <div class="seat-card clickable" onclick="showScreen(3)">
+        <div class="seat-card-badges">
+          <span class="badge badge-green">🌿 Best Value</span>
+          <span class="badge-red-text">🔥 Selling fast</span>
+        </div>
+        <div class="seat-card-name">Section 214 · Row F</div>
+        <div class="seat-card-price">$92 <span>per ticket</span></div>
+        <div class="seat-card-desc">Clear stage view at one of the lowest prices for this show</div>
+        <div class="seat-highlight seat-highlight-green">👍 Great deal for this section</div>
+        <div class="seat-card-actions">
+          <div class="pill-dark">
+            <span>🎬</span>
+            <span>4 tickets together</span>
+          </div>
+          <button class="btn-select" onclick="event.stopPropagation(); showScreen(3)">Select seats</button>
+        </div>
+      </div>
+
+      <!-- Card 2 — Best Experience (static) -->
+      <div class="seat-card">
+        <div class="seat-card-badges">
+          <span class="badge badge-orange">🔥 Best Experience</span>
+          <span class="badge-yellow-text">⚡ Only 3 left</span>
+        </div>
+        <div class="seat-card-name">Section 102 · Row M</div>
+        <div class="seat-card-price">$148 <span>per ticket</span></div>
+        <div class="seat-card-desc">Center to the stage with strong crowd energy and visibility</div>
+        <div class="seat-highlight seat-highlight-blue">⭐ Most popular choice for this event</div>
+        <div class="seat-card-actions">
+          <div class="pill-dark">
+            <span>🎬</span>
+            <span>2 tickets together</span>
+          </div>
+          <button class="btn-select">Select seats</button>
+        </div>
+      </div>
+
+      <!-- Card 3 — Premium View (static) -->
+      <div class="seat-card">
+        <div class="seat-card-badges">
+          <span class="badge badge-purple">💎 Premium View</span>
+          <span class="badge-gray-text">⏰ Last chance</span>
+        </div>
+        <div class="seat-card-name">Section 105 · Row D</div>
+        <div class="seat-card-price">$215 <span>per ticket</span></div>
+        <div class="seat-card-desc">Front row section with unobstructed center stage view</div>
+        <div class="seat-highlight seat-highlight-blue">💰 Prices are starting to climb</div>
+        <div class="seat-card-actions">
+          <div class="pill-dark">
+            <span>🎬</span>
+            <span>2 tickets together</span>
+          </div>
+          <button class="btn-select">Select seats</button>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /screen-2 -->
+
+
+  <!-- ══════════════════════════════════════════
+       SCREEN 3 — Select Seats (Seat Map)
+  ══════════════════════════════════════════ -->
+  <div id="screen-3" class="screen">
+
+    <!-- Nav Bar -->
+    <div class="nav-bar">
+      <button class="nav-back" onclick="showScreen(2)">←</button>
+      <span class="nav-title">Select Seats</span>
+      <button class="nav-info">ℹ</button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs-row">
+      <button class="tab active">✨ AI Picks</button>
+      <button class="tab">All Seats</button>
+    </div>
+
+    <!-- Seat Map SVG -->
+    <div class="seat-map-container">
+      <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- Stage label -->
+        <rect x="95" y="8" width="110" height="22" rx="5" fill="#1F2937"/>
+        <text x="150" y="23" text-anchor="middle" fill="white" font-size="11" font-family="Inter, sans-serif" font-weight="600">STAGE</text>
+
+        <!-- Row 1 (closest to stage, narrow) -->
+        <!-- Using small rect seats arranged in a fan shape -->
+        <!-- Row 1: 8 seats, narrow row -->
+        <g fill="#D1D5DB">
+          <rect x="110" y="38" width="8" height="5" rx="1.5"/>
+          <rect x="121" y="38" width="8" height="5" rx="1.5"/>
+          <rect x="132" y="38" width="8" height="5" rx="1.5"/>
+          <rect x="143" y="38" width="8" height="5" rx="1.5"/>
+          <rect x="154" y="38" width="8" height="5" rx="1.5"/>
+          <rect x="165" y="38" width="8" height="5" rx="1.5"/>
+          <rect x="176" y="38" width="8" height="5" rx="1.5"/>
+          <rect x="187" y="38" width="8" height="5" rx="1.5"/>
+        </g>
+
+        <!-- Row 2: 10 seats -->
+        <g fill="#D1D5DB">
+          <rect x="100" y="50" width="8" height="5" rx="1.5"/>
+          <rect x="111" y="50" width="8" height="5" rx="1.5"/>
+          <rect x="122" y="50" width="8" height="5" rx="1.5"/>
+          <rect x="133" y="50" width="8" height="5" rx="1.5"/>
+          <rect x="144" y="50" width="8" height="5" rx="1.5"/>
+          <rect x="155" y="50" width="8" height="5" rx="1.5"/>
+          <rect x="166" y="50" width="8" height="5" rx="1.5"/>
+          <rect x="177" y="50" width="8" height="5" rx="1.5"/>
+          <rect x="188" y="50" width="8" height="5" rx="1.5"/>
+          <rect x="199" y="50" width="8" height="5" rx="1.5"/>
+        </g>
+
+        <!-- Row 3: 12 seats -->
+        <g fill="#D1D5DB">
+          <rect x="88" y="62" width="8" height="5" rx="1.5"/>
+          <rect x="99" y="62" width="8" height="5" rx="1.5"/>
+          <rect x="110" y="62" width="8" height="5" rx="1.5"/>
+          <rect x="121" y="62" width="8" height="5" rx="1.5"/>
+          <rect x="132" y="62" width="8" height="5" rx="1.5"/>
+          <rect x="143" y="62" width="8" height="5" rx="1.5"/>
+          <rect x="154" y="62" width="8" height="5" rx="1.5"/>
+          <rect x="165" y="62" width="8" height="5" rx="1.5"/>
+          <rect x="176" y="62" width="8" height="5" rx="1.5"/>
+          <rect x="187" y="62" width="8" height="5" rx="1.5"/>
+          <rect x="198" y="62" width="8" height="5" rx="1.5"/>
+          <rect x="209" y="62" width="8" height="5" rx="1.5"/>
+        </g>
+
+        <!-- Row 4: 14 seats — 2 SELECTED (blue), rest available/unavailable -->
+        <g>
+          <rect x="76" y="74" width="8" height="5" rx="1.5" fill="#9CA3AF"/>
+          <rect x="87" y="74" width="8" height="5" rx="1.5" fill="#9CA3AF"/>
+          <rect x="98" y="74" width="8" height="5" rx="1.5" fill="#D1D5DB"/>
+          <rect x="109" y="74" width="8" height="5" rx="1.5" fill="#D1D5DB"/>
+          <rect x="120" y="74" width="8" height="5" rx="1.5" fill="#D1D5DB"/>
+          <rect x="131" y="74" width="8" height="5" rx="1.5" fill="#D1D5DB"/>
+          <!-- SELECTED SEATS (blue) -->
+          <rect x="142" y="74" width="8" height="5" rx="1.5" fill="#3B5BDB"/>
+          <rect x="153" y="74" width="8" height="5" rx="1.5" fill="#3B5BDB"/>
+          <rect x="164" y="74" width="8" height="5" rx="1.5" fill="#D1D5DB"/>
+          <rect x="175" y="74" width="8" height="5" rx="1.5" fill="#D1D5DB"/>
+          <rect x="186" y="74" width="8" height="5" rx="1.5" fill="#9CA3AF"/>
+          <rect x="197" y="74" width="8" height="5" rx="1.5" fill="#9CA3AF"/>
+          <rect x="208" y="74" width="8" height="5" rx="1.5" fill="#D1D5DB"/>
+          <rect x="219" y="74" width="8" height="5" rx="1.5" fill="#D1D5DB"/>
+        </g>
+
+        <!-- Row 5: 16 seats -->
+        <g fill="#D1D5DB">
+          <rect x="64" y="86" width="8" height="5" rx="1.5"/>
+          <rect x="75" y="86" width="8" height="5" rx="1.5"/>
+          <rect x="86" y="86" width="8" height="5" rx="1.5"/>
+          <rect x="97" y="86" width="8" height="5" rx="1.5"/>
+          <rect x="108" y="86" width="8" height="5" rx="1.5"/>
+          <rect x="119" y="86" width="8" height="5" rx="1.5"/>
+          <rect x="130" y="86" width="8" height="5" rx="1.5"/>
+          <rect x="141" y="86" width="8" height="5" rx="1.5"/>
+          <rect x="152" y="86" width="8" height="5" rx="1.5"/>
+          <rect x="163" y="86" width="8" height="5" rx="1.5"/>
+          <rect x="174" y="86" width="8" height="5" rx="1.5"/>
+          <rect x="185" y="86" width="8" height="5" rx="1.5"/>
+          <rect x="196" y="86" width="8" height="5" rx="1.5"/>
+          <rect x="207" y="86" width="8" height="5" rx="1.5"/>
+          <rect x="218" y="86" width="8" height="5" rx="1.5"/>
+          <rect x="229" y="86" width="8" height="5" rx="1.5"/>
+        </g>
+
+        <!-- Row 6: 18 seats, wider, some unavailable at edges -->
+        <g>
+          <rect x="50" y="98" width="8" height="5" rx="1.5" fill="#9CA3AF"/>
+          <rect x="61" y="98" width="8" height="5" rx="1.5" fill="#9CA3AF"/>
+          <rect x="72" y="98" width="8" height="5" rx="1.5" fill="#D1D5DB"/>
+          <rect x="83" y="98" width="8" height="5" rx="1.5" fill="#D1D5DB"/>
+          <rect x="94" y="98" width="8" height="5" rx="1.5" fill="#D1D5DB"/>
+          <rect x="105" y="98" width="8" height="5" rx="1.5" fill="#D1D5DB"/>
+          <rect x="116" y="98" width="8" height="5" rx="1.5" fill="#D1D5DB"/>
+          <rect x="127" y="98" width="8" height="5" rx="1.5" fill="#D1D5DB"/>
+          <rect x="138" y="98" width="8" height="5" rx="1.5" fill="#D1D5DB"/>
+          <rect x="149" y="98" width="8" height="5" rx="1.5" fill="#D1D5DB"/>
+          <rect x="160" y="98" width="8" height="5" rx="1.5" fill="#D1D5DB"/>
+          <rect x="171" y="98" width="8" height="5" rx="1.5" fill="#D1D5DB"/>
+          <rect x="182" y="98" width="8" height="5" rx="1.5" fill="#D1D5DB"/>
+          <rect x="193" y="98" width="8" height="5" rx="1.5" fill="#D1D5DB"/>
+          <rect x="204" y="98" width="8" height="5" rx="1.5" fill="#D1D5DB"/>
+          <rect x="215" y="98" width="8" height="5" rx="1.5" fill="#D1D5DB"/>
+          <rect x="226" y="98" width="8" height="5" rx="1.5" fill="#9CA3AF"/>
+          <rect x="237" y="98" width="8" height="5" rx="1.5" fill="#9CA3AF"/>
+        </g>
+
+        <!-- Row 7: 20 seats, widest -->
+        <g fill="#D1D5DB">
+          <rect x="37" y="110" width="8" height="5" rx="1.5"/>
+          <rect x="48" y="110" width="8" height="5" rx="1.5"/>
+          <rect x="59" y="110" width="8" height="5" rx="1.5"/>
+          <rect x="70" y="110" width="8" height="5" rx="1.5"/>
+          <rect x="81" y="110" width="8" height="5" rx="1.5"/>
+          <rect x="92" y="110" width="8" height="5" rx="1.5"/>
+          <rect x="103" y="110" width="8" height="5" rx="1.5"/>
+          <rect x="114" y="110" width="8" height="5" rx="1.5"/>
+          <rect x="125" y="110" width="8" height="5" rx="1.5"/>
+          <rect x="136" y="110" width="8" height="5" rx="1.5"/>
+          <rect x="147" y="110" width="8" height="5" rx="1.5"/>
+          <rect x="158" y="110" width="8" height="5" rx="1.5"/>
+          <rect x="169" y="110" width="8" height="5" rx="1.5"/>
+          <rect x="180" y="110" width="8" height="5" rx="1.5"/>
+          <rect x="191" y="110" width="8" height="5" rx="1.5"/>
+          <rect x="202" y="110" width="8" height="5" rx="1.5"/>
+          <rect x="213" y="110" width="8" height="5" rx="1.5"/>
+          <rect x="224" y="110" width="8" height="5" rx="1.5"/>
+          <rect x="235" y="110" width="8" height="5" rx="1.5"/>
+          <rect x="246" y="110" width="8" height="5" rx="1.5"/>
+        </g>
+
+        <!-- Upper balcony section (back) -->
+        <g fill="#E5E7EB">
+          <rect x="25" y="128" width="250" height="8" rx="3"/>
+          <rect x="18" y="140" width="264" height="8" rx="3"/>
+          <rect x="12" y="152" width="276" height="8" rx="3"/>
+          <rect x="8" y="164" width="284" height="8" rx="3"/>
+        </g>
+
+      </svg>
+    </div>
+
+    <!-- Legend -->
+    <div class="map-legend">
+      <div class="legend-item">
+        <div class="legend-dot legend-dot-selected"></div>
+        <span>Selected</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot legend-dot-available"></div>
+        <span>Available</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot legend-dot-unavailable"></div>
+        <span>Unavailable</span>
+      </div>
+    </div>
+
+    <!-- Seat Info Card -->
+    <div class="seat-info-card">
+      <div class="seat-info-header">
+        <span>✨</span>
+        <span>Recommended pick · Best balance of price and view</span>
+      </div>
+      <div class="seat-info-body">
+        <div class="seat-info-main">
+          <div class="seat-info-name">Section 214 · Row F</div>
+          <div class="seat-info-price">$92 <span>each</span></div>
+        </div>
+        <div class="seat-info-avail">2 tickets available</div>
+        <div class="seat-info-note">
+          <span>💡</span>
+          <span>This row sits just above the main walkway, providing an unobstructed view of the stage and quick access to concessions.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Continue -->
+    <div class="continue-area">
+      <button class="btn-primary" onclick="showScreen(4)">Continue</button>
+    </div>
+
+  </div><!-- /screen-3 -->
+
+
+  <!-- ══════════════════════════════════════════
+       SCREEN 4 — Review Your Tickets
+  ══════════════════════════════════════════ -->
+  <div id="screen-4" class="screen">
+
+    <div class="page-title">Review your tickets</div>
+
+    <!-- Event Summary -->
+    <div class="review-card">
+      <div class="review-event-name">SZA — SOS Tour</div>
+      <div class="review-meta-row">
+        <span>📅</span>
+        <span>Sat, Oct 12 · 8:00 PM</span>
+      </div>
+      <div class="review-meta-row">
+        <span>📍</span>
+        <span>State Farm Arena</span>
+      </div>
+      <div class="review-divider"></div>
+      <div class="review-section">Section 214 · Row F</div>
+      <div class="review-tickets">2 tickets</div>
+    </div>
+
+    <!-- Price Breakdown -->
+    <div class="price-card">
+      <div class="price-card-title">Price Breakdown</div>
+      <div class="price-row">
+        <span>Tickets</span>
+        <span>$184</span>
+      </div>
+      <div class="price-row">
+        <span>Fees</span>
+        <span>$22</span>
+      </div>
+      <div class="price-total-row">
+        <span>Total</span>
+        <span>$206</span>
+      </div>
+    </div>
+
+    <!-- Why this is a good pick -->
+    <div class="why-card">
+      <div class="why-card-title">
+        <span>💡</span>
+        <span>Why this is a good pick</span>
+      </div>
+      <div class="why-check">
+        <span>✔</span>
+        <span>Priced below average for this section</span>
+      </div>
+      <div class="why-check">
+        <span>✔</span>
+        <span>Clear view with minimal obstruction</span>
+      </div>
+      <div class="why-check">
+        <span>✔</span>
+        <span>Similar seats are selling quickly</span>
+      </div>
+    </div>
+
+    <!-- Limited Availability Banner -->
+    <div class="limited-banner">
+      <div class="limited-banner-icon">⏰</div>
+      <div>
+        <div class="limited-banner-title">🎟 Limited availability</div>
+        <div class="limited-banner-sub">Only a few seats left at this price</div>
+      </div>
+    </div>
+
+    <!-- Checkout -->
+    <div class="checkout-area">
+      <button class="btn-primary" onclick="showScreen(5)">Checkout</button>
+    </div>
+
+  </div><!-- /screen-4 -->
+
+
+  <!-- ══════════════════════════════════════════
+       SCREEN 5 — Confirmation
+  ══════════════════════════════════════════ -->
+  <div id="screen-5" class="screen">
+
+    <!-- Success header -->
+    <div class="confirmation-top">
+      <div class="check-circle">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 14.5L11.5 20L22 9" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="confirmation-title">Your seats are secured</div>
+      <div class="confirmation-sub">Confirmation #TKT-2024-78392 · 2 tickets purchased</div>
+    </div>
+
+    <!-- Event Details -->
+    <div class="conf-section">
+      <div class="event-details-card">
+        <div class="event-details-label">Event Details</div>
+        <div class="event-details-name">Summer Music Festival · Section A, Row 12, Seats 5–6</div>
+        <div class="event-details-info">Saturday, August 15, 2025 at 7:00 PM</div>
+      </div>
+
+      <!-- Tickets -->
+      <div class="conf-section-title">Your Tickets</div>
+      <div class="tickets-row">
+        <!-- Ticket 1 -->
+        <div class="ticket-card">
+          <div class="ticket-label">Ticket 1</div>
+          <div class="qr-placeholder">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <!-- QR code visual pattern -->
+              <rect width="100" height="100" fill="white"/>
+              <!-- Finder patterns -->
+              <rect x="5" y="5" width="28" height="28" rx="2" fill="#1F2937"/>
+              <rect x="8" y="8" width="22" height="22" rx="1" fill="white"/>
+              <rect x="11" y="11" width="16" height="16" rx="1" fill="#1F2937"/>
+              <rect x="67" y="5" width="28" height="28" rx="2" fill="#1F2937"/>
+              <rect x="70" y="8" width="22" height="22" rx="1" fill="white"/>
+              <rect x="73" y="11" width="16" height="16" rx="1" fill="#1F2937"/>
+              <rect x="5" y="67" width="28" height="28" rx="2" fill="#1F2937"/>
+              <rect x="8" y="70" width="22" height="22" rx="1" fill="white"/>
+              <rect x="11" y="73" width="16" height="16" rx="1" fill="#1F2937"/>
+              <!-- Data cells (random-looking pattern) -->
+              <rect x="40" y="5" width="5" height="5" fill="#1F2937"/>
+              <rect x="48" y="5" width="5" height="5" fill="#1F2937"/>
+              <rect x="56" y="5" width="5" height="5" fill="#1F2937"/>
+              <rect x="40" y="13" width="5" height="5" fill="#1F2937"/>
+              <rect x="56" y="13" width="5" height="5" fill="#1F2937"/>
+              <rect x="48" y="21" width="5" height="5" fill="#1F2937"/>
+              <rect x="40" y="29" width="5" height="5" fill="#1F2937"/>
+              <rect x="56" y="29" width="5" height="5" fill="#1F2937"/>
+              <rect x="5" y="40" width="5" height="5" fill="#1F2937"/>
+              <rect x="13" y="40" width="5" height="5" fill="#1F2937"/>
+              <rect x="21" y="40" width="5" height="5" fill="#1F2937"/>
+              <rect x="29" y="40" width="5" height="5" fill="#1F2937"/>
+              <rect x="40" y="40" width="5" height="5" fill="#1F2937"/>
+              <rect x="48" y="40" width="5" height="5" fill="#1F2937"/>
+              <rect x="64" y="40" width="5" height="5" fill="#1F2937"/>
+              <rect x="72" y="40" width="5" height="5" fill="#1F2937"/>
+              <rect x="88" y="40" width="5" height="5" fill="#1F2937"/>
+              <rect x="5" y="48" width="5" height="5" fill="#1F2937"/>
+              <rect x="21" y="48" width="5" height="5" fill="#1F2937"/>
+              <rect x="40" y="48" width="5" height="5" fill="#1F2937"/>
+              <rect x="56" y="48" width="5" height="5" fill="#1F2937"/>
+              <rect x="72" y="48" width="5" height="5" fill="#1F2937"/>
+              <rect x="88" y="48" width="5" height="5" fill="#1F2937"/>
+              <rect x="5" y="56" width="5" height="5" fill="#1F2937"/>
+              <rect x="13" y="56" width="5" height="5" fill="#1F2937"/>
+              <rect x="29" y="56" width="5" height="5" fill="#1F2937"/>
+              <rect x="48" y="56" width="5" height="5" fill="#1F2937"/>
+              <rect x="64" y="56" width="5" height="5" fill="#1F2937"/>
+              <rect x="80" y="56" width="5" height="5" fill="#1F2937"/>
+              <rect x="40" y="64" width="5" height="5" fill="#1F2937"/>
+              <rect x="56" y="64" width="5" height="5" fill="#1F2937"/>
+              <rect x="72" y="64" width="5" height="5" fill="#1F2937"/>
+              <rect x="88" y="64" width="5" height="5" fill="#1F2937"/>
+              <rect x="40" y="72" width="5" height="5" fill="#1F2937"/>
+              <rect x="48" y="72" width="5" height="5" fill="#1F2937"/>
+              <rect x="64" y="72" width="5" height="5" fill="#1F2937"/>
+              <rect x="80" y="72" width="5" height="5" fill="#1F2937"/>
+              <rect x="40" y="80" width="5" height="5" fill="#1F2937"/>
+              <rect x="56" y="80" width="5" height="5" fill="#1F2937"/>
+              <rect x="72" y="80" width="5" height="5" fill="#1F2937"/>
+              <rect x="40" y="88" width="5" height="5" fill="#1F2937"/>
+              <rect x="48" y="88" width="5" height="5" fill="#1F2937"/>
+              <rect x="64" y="88" width="5" height="5" fill="#1F2937"/>
+              <rect x="80" y="88" width="5" height="5" fill="#1F2937"/>
+              <rect x="88" y="88" width="5" height="5" fill="#1F2937"/>
+            </svg>
+          </div>
+          <div class="ticket-seat">Seat 5 · Row 12 · Section A</div>
+        </div>
+
+        <!-- Ticket 2 -->
+        <div class="ticket-card">
+          <div class="ticket-label">Ticket 2</div>
+          <div class="qr-placeholder">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <rect width="100" height="100" fill="white"/>
+              <rect x="5" y="5" width="28" height="28" rx="2" fill="#1F2937"/>
+              <rect x="8" y="8" width="22" height="22" rx="1" fill="white"/>
+              <rect x="11" y="11" width="16" height="16" rx="1" fill="#1F2937"/>
+              <rect x="67" y="5" width="28" height="28" rx="2" fill="#1F2937"/>
+              <rect x="70" y="8" width="22" height="22" rx="1" fill="white"/>
+              <rect x="73" y="11" width="16" height="16" rx="1" fill="#1F2937"/>
+              <rect x="5" y="67" width="28" height="28" rx="2" fill="#1F2937"/>
+              <rect x="8" y="70" width="22" height="22" rx="1" fill="white"/>
+              <rect x="11" y="73" width="16" height="16" rx="1" fill="#1F2937"/>
+              <rect x="40" y="5" width="5" height="5" fill="#1F2937"/>
+              <rect x="56" y="5" width="5" height="5" fill="#1F2937"/>
+              <rect x="48" y="13" width="5" height="5" fill="#1F2937"/>
+              <rect x="40" y="21" width="5" height="5" fill="#1F2937"/>
+              <rect x="56" y="21" width="5" height="5" fill="#1F2937"/>
+              <rect x="48" y="29" width="5" height="5" fill="#1F2937"/>
+              <rect x="40" y="29" width="5" height="5" fill="#1F2937"/>
+              <rect x="5" y="40" width="5" height="5" fill="#1F2937"/>
+              <rect x="21" y="40" width="5" height="5" fill="#1F2937"/>
+              <rect x="29" y="40" width="5" height="5" fill="#1F2937"/>
+              <rect x="48" y="40" width="5" height="5" fill="#1F2937"/>
+              <rect x="56" y="40" width="5" height="5" fill="#1F2937"/>
+              <rect x="72" y="40" width="5" height="5" fill="#1F2937"/>
+              <rect x="80" y="40" width="5" height="5" fill="#1F2937"/>
+              <rect x="5" y="48" width="5" height="5" fill="#1F2937"/>
+              <rect x="13" y="48" width="5" height="5" fill="#1F2937"/>
+              <rect x="29" y="48" width="5" height="5" fill="#1F2937"/>
+              <rect x="40" y="48" width="5" height="5" fill="#1F2937"/>
+              <rect x="64" y="48" width="5" height="5" fill="#1F2937"/>
+              <rect x="80" y="48" width="5" height="5" fill="#1F2937"/>
+              <rect x="88" y="48" width="5" height="5" fill="#1F2937"/>
+              <rect x="5" y="56" width="5" height="5" fill="#1F2937"/>
+              <rect x="21" y="56" width="5" height="5" fill="#1F2937"/>
+              <rect x="40" y="56" width="5" height="5" fill="#1F2937"/>
+              <rect x="56" y="56" width="5" height="5" fill="#1F2937"/>
+              <rect x="72" y="56" width="5" height="5" fill="#1F2937"/>
+              <rect x="88" y="56" width="5" height="5" fill="#1F2937"/>
+              <rect x="40" y="64" width="5" height="5" fill="#1F2937"/>
+              <rect x="48" y="64" width="5" height="5" fill="#1F2937"/>
+              <rect x="64" y="64" width="5" height="5" fill="#1F2937"/>
+              <rect x="88" y="64" width="5" height="5" fill="#1F2937"/>
+              <rect x="40" y="72" width="5" height="5" fill="#1F2937"/>
+              <rect x="56" y="72" width="5" height="5" fill="#1F2937"/>
+              <rect x="72" y="72" width="5" height="5" fill="#1F2937"/>
+              <rect x="80" y="72" width="5" height="5" fill="#1F2937"/>
+              <rect x="40" y="80" width="5" height="5" fill="#1F2937"/>
+              <rect x="48" y="80" width="5" height="5" fill="#1F2937"/>
+              <rect x="64" y="80" width="5" height="5" fill="#1F2937"/>
+              <rect x="88" y="80" width="5" height="5" fill="#1F2937"/>
+              <rect x="40" y="88" width="5" height="5" fill="#1F2937"/>
+              <rect x="56" y="88" width="5" height="5" fill="#1F2937"/>
+              <rect x="72" y="88" width="5" height="5" fill="#1F2937"/>
+              <rect x="80" y="88" width="5" height="5" fill="#1F2937"/>
+            </svg>
+          </div>
+          <div class="ticket-seat">Seat 6 · Row 12 · Section A</div>
+        </div>
+      </div>
+
+      <!-- Guaranteed -->
+      <div class="guaranteed-banner">
+        <div class="guaranteed-title">
+          <span>💚</span>
+          <span>Your seats are guaranteed</span>
+        </div>
+        <div class="guaranteed-sub">A confirmation email has been sent to your inbox with your tickets attached.</div>
+      </div>
+
+      <!-- What to do next -->
+      <div class="next-steps">
+        <div class="next-steps-title">What to do next</div>
+        <div class="next-step-item">
+          <span class="next-step-icon">⬇️</span>
+          <span>Download your tickets or save them to your mobile wallet</span>
+        </div>
+        <div class="next-step-item">
+          <span class="next-step-icon">📱</span>
+          <span>Present your QR code at the venue entrance for quick entry</span>
+        </div>
+        <div class="next-step-item">
+          <span class="next-step-icon">⏰</span>
+          <span>Arrive at least 30 minutes before the event starts</span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="conf-actions">
+        <button class="btn-download">⬇️ Download Tickets</button>
+        <button class="btn-outline">View Order Details</button>
+      </div>
+
+    </div>
+  </div><!-- /screen-5 -->
+
+  <script src="script.js"></script>
+</body>
+</html>
